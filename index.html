@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Algebra Bubbles · v1.21</title>
+<title>Algebra Bubbles · v1.22</title>
 <style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#24354b;background:#f2f5fa;font-synthesis:none}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:30px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1px;margin:0 0 7px}p{margin:0;color:#617087;line-height:1.5}.legend{display:flex;gap:14px;white-space:nowrap;font-size:14px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:11px;height:11px;border-radius:50%;background:var(--c)}form{display:flex;gap:10px;margin:25px 0 12px}input{min-width:0;flex:1;border:1px solid #ced8e6;background:white;border-radius:12px;padding:15px 18px;font:500 22px system-ui;color:#24354b}input:focus{outline:3px solid #4279d930;border-color:#4279d9}button{font:600 15px system-ui;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:#24354b;color:white}button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #5275f5;outline-offset:4px}.secondary{background:white;color:#42536a;border:1px solid #d6deea}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:15px}.toolbar button{padding:9px 14px;font-size:13px}.toolbar small{margin-left:auto;color:#617087}.stage{position:relative;height:clamp(430px,65vh,650px);background:radial-gradient(ellipse at 50% 30%,#fff,#f8faff 70%);border:1px solid #d8e1ed;border-radius:23px;overflow:hidden;box-shadow:0 15px 45px #203a5e09}.field{position:absolute;inset:0 0 118px;overflow:hidden}.hint{position:absolute;top:22px;left:20px;right:20px;text-align:center;color:#8793a5;font-size:14px;pointer-events:none}.expression-wrap{position:absolute;bottom:0;left:0;right:0;min-height:118px;padding:14px 18px 20px;background:#ffffffdc;border-top:1px solid #e3e9f2}.caption{font-size:11px;letter-spacing:1.7px;color:#79879a;text-align:center;text-transform:uppercase;margin-bottom:10px}.expression{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;min-height:49px}.term{background:var(--wash);border:1px solid var(--edge);color:var(--ink);padding:9px 15px;font-size:clamp(20px,3.5vw,29px);line-height:1.1;border-radius:11px;transition:opacity .2s,background .2s;white-space:nowrap}.term.air,.term.returning,.term.cancel{opacity:.22;pointer-events:none;border-style:dashed}.term.rest:hover{transform:translateY(-2px)}.bubble{position:absolute;width:var(--size);height:var(--size);display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--ink);background:radial-gradient(circle at 32% 24%,#ffffffec 0%,var(--wash) 34%,var(--fill) 100%);border:2px solid var(--edge);box-shadow:inset 0 0 15px #ffffffa0,0 7px 19px #25406318;user-select:none;pointer-events:none;will-change:transform;white-space:nowrap;font-size:var(--font);font-weight:650}.bubble:before{content:"";position:absolute;top:12%;left:20%;width:25%;height:12%;border-radius:50%;background:#ffffff85;transform:rotate(-30deg)}.bubble{cursor:pointer;pointer-events:auto;padding:0;filter:none!important}.bubble.selected{outline:4px solid var(--ink);outline-offset:5px}.bubble.returning,.bubble.cancel{pointer-events:none}.bubble.pop{animation:pop .38s ease-out}.bubble.cancel{transition:opacity 1s;opacity:0}.bubble small{font-size:13px}footer{display:flex;justify-content:space-between;gap:15px;margin-top:14px;color:#68788e;font-size:13px}#status{min-height:20px}#error{color:#a43135;font-size:14px;min-height:22px;margin:0 0 7px}#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@keyframes pop{0%{scale:.8}55%{scale:1.13}100%{scale:1}}@media(max-width:650px){main{padding:19px 12px}header{display:block}.legend{margin-top:15px}form{margin-top:18px}input{font-size:18px;padding:12px}.toolbar small{width:100%;margin:0}.stage{height:560px}.term{padding:8px 10px}footer{display:block}footer span{display:block;margin-bottom:5px}}
 
@@ -143,7 +143,7 @@ main{max-width:none;padding:5px 8px;gap:5px}header{justify-content:flex-start;ga
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0deb9e26d5b4ab8afbd2ccc45627468"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body><main>
-<header><h1>Algebra Bubbles</h1><span class="release-version">v1.21</span><div class="header-actions"><button id="make-own" class="secondary">Make your own</button><button id="help" class="secondary">Help</button></div></header>
+<header><h1>Algebra Bubbles</h1><span class="release-version">v1.22</span><div class="header-actions"><button id="make-own" class="secondary">Make your own</button><button id="help" class="secondary">Help</button></div></header>
 <div class="work-layout" id="work-layout">
 <aside id="controls"></aside><div class="math-area">
 <section id="editor" hidden><form id="form"><input id="input" aria-label="Enter an expression" value="" placeholder="3x + 2y − x + 5" autocomplete="off" spellcheck="false"><button id="show" type="button">Show expression</button></form><div id="keypad" class="keypad" role="group" aria-label="Expression keypad"></div><div id="error" role="alert"></div></section>
@@ -223,12 +223,12 @@ function bubbleRadius(t){
  return Math.max(20,Math.min(base*growth,w*.18,h*.25));
 }
 function sizeBubble(t){
- const len=label(t).length;t.el.style.setProperty('--size',t.r*2+'px');t.el.style.setProperty('--font',Math.max(12,Math.min(34,160/len,t.r*.55))+'px');
+ if(t.lastDrawRadius!==undefined&&Math.abs(t.lastDrawRadius-t.r)<.25)return;t.lastDrawRadius=t.r;const len=label(t).length;t.el.style.setProperty('--size',t.r*2+'px');t.el.style.setProperty('--font',Math.max(12,Math.min(34,160/len,t.r*.55))+'px');
 }
 
 function setStatus(text){$('status').textContent=text;}
 function destination(t){const a=$('term-'+t.id).getBoundingClientRect(),f=field.getBoundingClientRect();return{x:a.left+a.width/2-f.left,y:a.top+a.height/2-f.top};}
-function bubble(t){const b=document.createElement('button');b.type='button';b.className='bubble pop';b.setAttribute('aria-label','Select '+label(t));b.setAttribute('aria-pressed','false');b.onclick=e=>{if(e&&e.detail===0)t.suppressClick=false;if(t.suppressClick){t.suppressClick=false;return;}selectBubble(t);};style(b,t.type);const skin=document.createElement('span');skin.className='bubble-skin';const text=document.createElement('span');text.className='bubble-label';text.textContent=label(t);b.append(skin,text);t.skin=skin;t.filmPath=null;t.textEl=text;t.r=t.targetR=bubbleRadius(t);t.el=b;sizeBubble(t);field.append(b);attachBubbleDrag(t,b);}
+function bubble(t){const b=document.createElement('button');b.type='button';b.className='bubble pop';b.setAttribute('aria-label','Select '+label(t));b.setAttribute('aria-pressed','false');b.onclick=e=>{if(e&&e.detail===0)t.suppressClick=false;if(t.suppressClick){t.suppressClick=false;return;}selectBubble(t);};style(b,t.type);const skin=document.createElement('span');skin.className='bubble-skin';const text=document.createElement('span');text.className='bubble-label';text.textContent=label(t);b.append(skin,text);t.skin=skin;t.filmPath=null;t.textEl=text;t.r=t.targetR=bubbleRadius(t);t.el=b;t.lastDrawRadius=undefined;sizeBubble(t);field.append(b);attachBubbleDrag(t,b);}
 
 function lift(t,delay=0,launchTarget=null){
  if(pending||t.state!=='rest')return;
@@ -236,18 +236,21 @@ function lift(t,delay=0,launchTarget=null){
 }
 
 // Damped surface springs; translation and deformation never move each other.
-const FILM_N=64;
+const FILM_N=32;
+const FILM_ANGLES=Array.from({length:FILM_N},(_,i)=>i/FILM_N*Math.PI*2),FILM_COS=FILM_ANGLES.map(Math.cos),FILM_SIN=FILM_ANGLES.map(Math.sin);
+const ROUND_FILM=filmPath(FILM_ANGLES.map((_,i)=>[FILM_COS[i],FILM_SIN[i]]));
+let inPhysics=false;const dirtyPositions=new Set();
 function initFilm(t){if(!t.film){t.film=Array(FILM_N).fill(0);t.filmV=Array(FILM_N).fill(0);t.contacts=[];}}
 function surfaceStep(t,dt){
- initFilm(t);const old=t.film.slice();
- for(let i=0;i<FILM_N;i++){let target=0;const th=i/FILM_N*Math.PI*2;
+ if(!t.el)return;initFilm(t);if(!t.contacts.length&&!t.filmActive)return;const old=t.film.slice();let energy=0;
+ for(let i=0;i<FILM_N;i++){let target=0;const th=FILM_ANGLES[i];
  for(const c of t.contacts){const d=Math.atan2(Math.sin(th-c.angle),Math.cos(th-c.angle));target-=c.depth*Math.exp(-d*d/.10);}
  const lap=old[(i+1)%FILM_N]+old[(i+FILM_N-1)%FILM_N]-2*old[i];
- t.filmV[i]+=(38*(target-old[i])+400*lap-3.8*t.filmV[i])*dt;
- t.film[i]=Math.max(-.20,Math.min(.20,old[i]+t.filmV[i]*dt));
- }t.contacts=[];
+ t.filmV[i]+=(38*(target-old[i])+100*lap-5.8*t.filmV[i])*dt;
+ t.film[i]=Math.max(-.20,Math.min(.20,old[i]+t.filmV[i]*dt));energy=Math.max(energy,Math.abs(t.film[i]),Math.abs(t.filmV[i])*.1);
+ }t.filmActive=t.contacts.length>0||energy>.002;t.contacts=[];t.filmDirty=true;if(!t.filmActive){t.film.fill(0);t.filmV.fill(0);}
 }
-function filmContact(t,angle,depth,impact){initFilm(t);t.contacts.push({angle,depth});if(impact>0)for(let i=0;i<FILM_N;i++){const d=Math.atan2(Math.sin(i/FILM_N*Math.PI*2-angle),Math.cos(i/FILM_N*Math.PI*2-angle));t.filmV[i]-=impact*Math.exp(-d*d/.04);}}
+function filmContact(t,angle,depth,impact){initFilm(t);t.filmActive=true;t.contacts.push({angle,depth});if(impact>0)for(let i=0;i<FILM_N;i++){const d=Math.atan2(Math.sin(i/FILM_N*Math.PI*2-angle),Math.cos(i/FILM_N*Math.PI*2-angle));t.filmV[i]-=impact*Math.exp(-d*d/.04);}}
 function filmPath(points){
  const n=points.length,fmt=p=>p.map(v=>v.toFixed(4)).join(',');
  let d='M'+fmt(points[0]);
@@ -265,13 +268,12 @@ function filmGradient(id){
  <stop offset="100%" stop-color="var(--fill)" stop-opacity=".70"/>
  </radialGradient></defs>`;
 }
-function position(t){if(t.el){
+function position(t){if(inPhysics){dirtyPositions.add(t);return;}if(t.el){
  t.el.style.transform='translate('+(t.x-t.r)+'px,'+(t.y-t.r)+'px) scale('+(t.inflateScale??1)+')';
  if(t.skin){initFilm(t);if(!t.filmPath){
  t.skin.innerHTML='<svg viewBox="-1.25 -1.25 2.5 2.5" style="position:absolute;inset:-12.5%;width:125%;height:125%;overflow:visible">'+filmGradient('film-'+t.id)+'<path class="film-outline" fill="url(#film-'+t.id+')"  stroke="var(--edge)" stroke-width=".025"/><path d="M -.72,-.45 Q -.60,-.73 -.34,-.80" fill="none" stroke="white" stroke-opacity=".95" stroke-width=".060" stroke-linecap="round"/><path d="M .69,.46 Q .61,.63 .43,.72" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".026" stroke-linecap="round"/></svg>';
- t.filmPath=t.skin.querySelector('.film-outline');}
- t.skin.style.transform='none';t.skin.style.scale='';
- t.filmPath.setAttribute('d',filmPath(t.film.map((q,i)=>{const th=i/FILM_N*Math.PI*2;return[(1+q)*Math.cos(th),(1+q)*Math.sin(th)];})));
+ t.filmPath=t.skin.querySelector('.film-outline');t.filmDirty=true;}
+ if(t.filmDirty){t.filmPath.setAttribute('d',t.filmActive?filmPath(t.film.map((q,i)=>[(1+q)*FILM_COS[i],(1+q)*FILM_SIN[i]])):ROUND_FILM);t.filmDirty=false;}
  }
 }}
 
@@ -309,7 +311,7 @@ function frame(now){
  timedFrame();
  const elapsed=previous?Math.min(.08,Math.max(0,(now-previous)/1000)):1/60;previous=now;
  physicsAccumulator+=elapsed;
- while(physicsAccumulator>=1/120){physicsStep(1/120);physicsAccumulator-=1/120;}
+ inPhysics=true;try{while(physicsAccumulator>=1/60){physicsStep(1/60);physicsAccumulator-=1/60;}}finally{inPhysics=false;}for(const t of dirtyPositions)if(t.el?.isConnected)position(t);dirtyPositions.clear();
  requestAnimationFrame(frame);
 }
 function physicsStep(dt){
@@ -364,8 +366,8 @@ function physicsStep(dt){
   position(t);
  }
  const airborne=terms.filter(t=>t.state==='air'&&!t.dragging&&dragSession?.t!==t);
- for(let i=0;i<airborne.length;i++)for(let j=i+1;j<airborne.length;j++){
-  const a=airborne[i],b=airborne[j];if(pending||a.state!=='air'||b.state!=='air'||!terms.includes(a)||!terms.includes(b))continue;
+ const cell=Math.max(1,...airborne.map(t=>2*t.r)),bins=new Map();for(let i=0;i<airborne.length;i++){const t=airborne[i],key=Math.floor(t.x/cell)+','+Math.floor(t.y/cell);if(!bins.has(key))bins.set(key,[]);bins.get(key).push(i);}
+ for(let i=0;i<airborne.length;i++){const a=airborne[i],cx=Math.floor(a.x/cell),cy=Math.floor(a.y/cell);const nearby=[];for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const j of bins.get((cx+dx)+','+(cy+dy))||[])if(j>i)nearby.push(j);for(const j of nearby){const b=airborne[j];if(pending||a.state!=='air'||b.state!=='air'||!terms.includes(a)||!terms.includes(b))continue;
   const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
   if(d<a.r+b.r){if(!a.zenEntry&&!b.zenEntry&&a.chosen&&b.chosen&&a.type===b.type){requestCombination(a,b,'bubble');}else{
    // Spring contact forces alter velocity, never teleport the centers.
@@ -379,7 +381,7 @@ function physicsStep(dt){
    filmContact(a,angle,compression,impact);filmContact(b,angle+Math.PI,compression,impact);
   }}
 
- }
+ }}
  if(original&&!terms.some(t=>t.state!=='rest')){
   const repeated=terms.some((t,i)=>terms.slice(i+1).some(n=>n.type===t.type));
   if(!repeated)setStatus('Combined: '+(terms.map((t,i)=>label(t,i===0)).join(' ')||'0')+'. Restart to try a different order.');
@@ -579,10 +581,10 @@ function updateZenTally(){
  el.textContent='Merges: '+history.length+' · Cancellations: '+history.filter(s=>s.result==='0').length+'\nGreatest coefficient: '+(zenHigh?label(zenHigh,true):'—')+'\nLeast coefficient: '+(zenLow?label(zenLow,true):'—');
 }
 function renderHistory(){
- const list=$('steps');list.replaceChildren();$('step-count').textContent=history.length;
+ const list=$('steps');const incremental=zen&&list._history===history&&list._zen===zen&&list._count<=history.length&&list._count>0;const start=incremental?list._count:0;if(!incremental)list.replaceChildren();list._history=history;list._zen=zen;list._count=history.length;$('step-count').textContent=history.length;
  updateZenTally();$('undo').disabled=!history.length&&!pending;
  if(!history.length){const empty=document.createElement('li');empty.className='empty-steps';empty.textContent='Your combinations will appear here.';list.append(empty);}
- history.forEach((step,i)=>{const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.className='step';button.textContent=(zen?String(i+1).padStart(2,'0')+' · ':'')+step.text;button.setAttribute('aria-label','Step '+(i+1)+': '+step.text);button.onclick=()=>{highlightedOrigins=step.sources;highlightCurrent();setStatus(step.result==='0'?'These terms canceled to zero.':'Highlighted the current term containing this step.');};li.append(button);list.append(li);});
+ history.slice(start).forEach((step,index)=>{const i=start+index;const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.className='step';button.textContent=(zen?String(i+1).padStart(2,'0')+' · ':'')+step.text;button.setAttribute('aria-label','Step '+(i+1)+': '+step.text);button.onclick=()=>{highlightedOrigins=step.sources;highlightCurrent();setStatus(step.result==='0'?'These terms canceled to zero.':'Highlighted the current term containing this step.');};li.append(button);list.append(li);});
 }
 function highlightCurrent(){for(const t of terms){const match=highlightedOrigins.some(id=>(t.origins||[t.id]).includes(id));$('term-'+t.id)?.classList.toggle('history-highlight',match);t.el?.classList.toggle('history-highlight',match);}}
 function cancelFusions(){unbubbleRequested=false;for(const j of mergeJobs){j.bridge.remove();for(const t of [j.a,j.b])if(terms.includes(t)){t.state='air';t.squash=0;t.el?.classList.remove('fusing');if(t.textEl)t.textEl.style.opacity='1';}}mergeJobs=[];}
@@ -637,7 +639,7 @@ function advanceMerges(dt){
  if(!terms.includes(j.a)||!terms.includes(j.b)){j.bridge.remove();mergeJobs=mergeJobs.filter(n=>n!==j);continue;}
  const previousPhase=Math.max(0,j.age-.1)*11;
  j.age+=dt;const u=Math.min(1,j.age/(zen?.30:.55)),opening=Math.min(1,j.age/.30),ease=opening*opening*(3-2*opening),r=j.r,sep=j.sep*(1-ease),age=Math.max(0,j.age-.1),pts=[];
- for(let i=0;i<128;i++){const th=i/128*Math.PI*2,cs=Math.cos(th),sn=Math.sin(th);
+ for(let i=0;i<64;i++){const th=i/64*Math.PI*2,cs=Math.cos(th),sn=Math.sin(th);
  const outer=sep*Math.abs(cs)+Math.sqrt(Math.max(0,r*r-sep*sep*sn*sn));
  const wave=r*(1-Math.exp(-age*14))*Math.exp(-age*2.8)*(1-u**4)*(.15*Math.sin(age*11)*Math.cos(2*th)+.035*Math.sin(age*11)*Math.sin(3*th));
  const radius=Math.max(outer,r*Math.sqrt(ease)*.65)+wave,x=radius*cs,y=radius*sn;pts.push([j.cx+x*Math.cos(j.angle)-y*Math.sin(j.angle),j.cy+x*Math.sin(j.angle)+y*Math.cos(j.angle)]);}
